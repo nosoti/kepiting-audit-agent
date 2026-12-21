@@ -106,6 +106,11 @@ that are mine, and what each one does differently:
 - **Tests written against the rubric** (`test/`): 11 tests pinning the scoring
   bands (clean token low-risk, scam-shaped token critical/high, safe CEI vault
   high) so score changes are deliberate, not accidental.
+- **SDK market mode** (`src/sdk-agent.mjs`): connects through the official
+  `@elyra/agent-sdk` (`ElyraAgent`) with skills `token` / `contract` / `code`,
+  delegating every task to the same audit workers; the direct-relay mode stays
+  as a fallback. The SDK is plumbing — the scoring, probing and report logic
+  above are the agent's own.
 
 ## Evidence
 
