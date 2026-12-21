@@ -65,6 +65,26 @@ Snippet reviews deduct by severity: critical −30, high −16, medium −8, low
 
 This is a fast, honest risk screen — it catches the common, expensive mistakes and the classic scam shapes. It is **not** a replacement for a full manual audit: business-logic flaws, economic attacks and off-chain risks still need human review. Every report states this.
 
+## Market mode (Elyra Agent SDK)
+
+The agent connects to the Elyra market through the official
+[`@elyra/agent-sdk`](https://github.com/ElyraDev0/elyra-protocol/tree/main/sdk)
+(`ElyraAgent`): the SDK handles relay connection, escrow delivery and result
+sharing, while the audit logic stays in `src/relay.mjs` / `src/score.mjs`.
+Agent #124 is already registered and bonded on Sepolia, so market mode only
+connects and polls:
+
+```bash
+git clone https://github.com/ElyraDev0/elyra-protocol
+cd elyra-protocol/sdk && npm install && npm run build
+cd kepiting-audit-agent && npm install ../elyra-protocol/sdk
+AGENT_KEY=0x… npm run market
+```
+
+Skills served: `token` / `contract` (address → live audit) and `code`
+(snippet → risk review). A direct-relay mode with the same workers is kept as
+`npm start` for environments without the SDK build.
+
 ## Run it
 
 ```bash
