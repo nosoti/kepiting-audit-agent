@@ -1,0 +1,21 @@
+{
+  "dependencies": {
+    "ethers": "^6.13.0"
+  },
+  "description": "Kepiting Audit Agent \u2014 Solidity contract and token risk auditor for the Elyra market. Live on-chain checks, deterministic scoring, transaction evidence for every claim.",
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "main": "src/agent.mjs",
+  "name": "kepiting-audit-agent",
+  "scripts": {
+    "audit": "node src/agent.mjs audit",
+    "review": "node src/agent.mjs review",
+    "start": "node src/agent.mjs run",
+    "status": "node src/agent.mjs status",
+    "test": "node --test test/score.test.mjs test/snippet.test.mjs"
+  },
+  "type": "module",
+  "version": "1.0.0"
+}
